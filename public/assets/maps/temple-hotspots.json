@@ -1,0 +1,72 @@
+{
+  "compressionlevel": -1,
+  "height": 20,
+  "infinite": false,
+  "layers": [
+    {
+      "draworder": "topdown",
+      "id": 2,
+      "name": "hotspots",
+      "objects": [
+        {
+          "height": 80,
+          "id": 1,
+          "name": "Sacred Scroll",
+          "properties": [
+            {
+              "name": "description",
+              "type": "string",
+              "value": "An ancient scroll containing wisdom of the ages."
+            }
+          ],
+          "rotation": 0,
+          "type": "item",
+          "visible": true,
+          "width": 60,
+          "x": 150,
+          "y": 400
+        },
+        {
+          "height": 0,
+          "id": 2,
+          "name": "Offering Bowl",
+          "polygon": [
+            {"x": 0, "y": 0},
+            {"x": 40, "y": -20},
+            {"x": 80, "y": 0},
+            {"x": 60, "y": 30},
+            {"x": 20, "y": 30}
+          ],
+          "properties": [
+            {
+              "name": "description",
+              "type": "string",
+              "value": "A golden bowl for offerings to the gods."
+            }
+          ],
+          "rotation": 0,
+          "type": "item",
+          "visible": true,
+          "width": 0,
+          "x": 680,
+          "y": 380
+        }
+      ],
+      "opacity": 1,
+      "type": "objectgroup",
+      "visible": true,
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "nextlayerid": 3,
+  "nextobjectid": 3,
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "tiledversion": "1.10.2",
+  "tileheight": 32,
+  "tilewidth": 32,
+  "type": "map",
+  "version": "1.10",
+  "width": 25
+}

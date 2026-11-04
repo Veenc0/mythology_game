@@ -1,0 +1,119 @@
+{
+  "id": "zeus",
+  "defaultSpeaker": "Zeus",
+  "nodes": {
+    "start": {
+      "speaker": "Zeus",
+      "text": "Mortal! You stand before Zeus, King of Olympus, ruler of the sky and thunder. My daughter Athena speaks well of your curiosity.",
+      "choices": [
+        { "text": "I am honored, great Zeus. Teach me of the gods.", "next": "gods_intro" },
+        { "text": "Test my knowledge, O King of Gods.", "next": "quiz_intro" },
+        { "text": "Tell me of your great deeds.", "next": "deeds" }
+      ]
+    },
+    "gods_intro": {
+      "speaker": "Zeus",
+      "text": "The Olympians are twelve in number. I rule alongside my brothers Poseidon and Hades—though Hades dwells not on Olympus, but in the underworld below.",
+      "next": "gods_more"
+    },
+    "gods_more": {
+      "speaker": "Zeus",
+      "text": "My wife Hera is goddess of marriage. My children include Athena, Apollo, Artemis, Ares, Hephaestus, and Hermes. Each holds dominion over aspects of mortal and divine existence.",
+      "choices": [
+        { "text": "Tell me of the Titans.", "next": "titans" },
+        { "text": "I would like to test my knowledge.", "next": "quiz_intro" }
+      ]
+    },
+    "titans": {
+      "speaker": "Zeus",
+      "text": "The Titans were the elder gods—my father Cronus chief among them. He devoured his children, fearing a prophecy that one would overthrow him. My mother Rhea hid me, and I grew to fulfill that prophecy.",
+      "next": "titans_war"
+    },
+    "titans_war": {
+      "speaker": "Zeus",
+      "text": "The Titanomachy—the war between Titans and Olympians—lasted ten years. With the Cyclopes' thunderbolts and the Hundred-Handed Ones' strength, we cast the Titans into Tartarus."
+    },
+    "deeds": {
+      "speaker": "Zeus",
+      "text": "I have fathered many heroes—Perseus, Heracles, Helen of Troy. I have battled Typhon, the most fearsome monster ever born. I maintain order among gods and mortals alike.",
+      "next": "heracles_mention"
+    },
+    "heracles_mention": {
+      "speaker": "Zeus",
+      "text": "My son Heracles performed twelve great labors, earning his place among the gods. Do you know what creature he slew as his first labor?",
+      "choices": [
+        { "text": "The Nemean Lion.", "next": "heracles_correct", "xp": 30 },
+        { "text": "The Hydra.", "next": "heracles_wrong", "xp": -20 },
+        { "text": "The Erymanthian Boar.", "next": "heracles_wrong", "xp": -20 }
+      ]
+    },
+    "heracles_correct": {
+      "speaker": "Zeus",
+      "text": "Correct! The Nemean Lion could not be harmed by weapons, so Heracles strangled it with his bare hands. He wore its impenetrable hide as armor thereafter. You learn quickly, mortal!"
+    },
+    "heracles_wrong": {
+      "speaker": "Zeus",
+      "text": "WRONG! The Nemean Lion was his first labor. The Hydra was second, the Boar was fourth. The lion's hide could not be pierced, so Heracles strangled the beast. Your ignorance insults me!"
+    },
+    "quiz_intro": {
+      "speaker": "Zeus",
+      "text": "You dare challenge the knowledge of a god? Very well! Answer my questions and prove your worth—but wrong answers will invoke my wrath!",
+      "next": "quiz_q1"
+    },
+    "quiz_q1": {
+      "speaker": "Zeus",
+      "text": "Which of my brothers rules the seas?",
+      "choices": [
+        { "text": "Poseidon.", "next": "zq1_correct", "xp": 20 },
+        { "text": "Hades.", "next": "zq1_wrong", "xp": -15 },
+        { "text": "Apollo.", "next": "zq1_wrong", "xp": -15 }
+      ]
+    },
+    "zq1_correct": {
+      "speaker": "Zeus",
+      "text": "Indeed! Poseidon wields the trident and commands all waters. When we divided the world, he received the seas, I the sky, and Hades the underworld.",
+      "next": "quiz_q2"
+    },
+    "zq1_wrong": {
+      "speaker": "Zeus",
+      "text": "FOOL! Poseidon rules the seas. Hades governs the underworld, and Apollo—he is my son, god of the sun and music, not my brother! Your stupidity angers me!",
+      "next": "quiz_q2"
+    },
+    "quiz_q2": {
+      "speaker": "Zeus",
+      "text": "What weapon do I wield in battle?",
+      "choices": [
+        { "text": "Thunderbolts forged by the Cyclopes.", "next": "zq2_correct", "xp": 25 },
+        { "text": "A golden sword.", "next": "zq2_wrong", "xp": -20 },
+        { "text": "Poseidon's trident.", "next": "zq2_wrong", "xp": -20 }
+      ]
+    },
+    "zq2_correct": {
+      "speaker": "Zeus",
+      "text": "The Cyclopes forged my thunderbolts in gratitude after I freed them from Tartarus. With these, I struck down Typhon and maintain order across all realms!",
+      "next": "quiz_q3"
+    },
+    "zq2_wrong": {
+      "speaker": "Zeus",
+      "text": "THUNDERBOLTS! My thunderbolts are my symbol of power! The Cyclopes forged them for me when I freed them from Tartarus. The trident belongs to Poseidon! Learn this!",
+      "next": "quiz_q3"
+    },
+    "quiz_q3": {
+      "speaker": "Zeus",
+      "text": "Final question: What mountain is home to the Olympian gods?",
+      "choices": [
+        { "text": "Mount Olympus.", "next": "zq3_correct", "xp": 30 },
+        { "text": "Mount Vesuvius.", "next": "zq3_wrong", "xp": -25 },
+        { "text": "Mount Etna.", "next": "zq3_wrong", "xp": -25 }
+      ]
+    },
+    "zq3_correct": {
+      "speaker": "Zeus",
+      "text": "Mount Olympus, the highest peak in Greece, where we dwell in golden palaces above the clouds! You have proven yourself wise, mortal. You have earned the favor of the gods!"
+    },
+    "zq3_wrong": {
+      "speaker": "Zeus",
+      "text": "MOUNT OLYMPUS! How do you not know this?! Vesuvius and Etna are volcanic mountains—Etna imprisons the monster Typhon beneath it. Your ignorance is astounding!"
+    }
+  }
+}

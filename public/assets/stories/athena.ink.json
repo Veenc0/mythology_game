@@ -1,0 +1,426 @@
+{
+  "inkVersion": 21,
+  "root": [
+    ["^Greetings, mortal. I am Athena, goddess of wisdom and strategic warfare.", "\n", "#speaker:Athena",
+      {"->": "start.0.g-0"}
+    ],
+    {
+      "start": [
+        [
+          {"->": ".^.g-0"},
+          {
+            "g-0": [
+              "^What brings you to my temple?", "\n",
+              "ev", {"^->": "start.0.g-0.3.$r1"}, "/ev",
+              {
+                "*": [".^.c-0", {"->": "heroes_intro"}],
+                "flg": 20
+              },
+              {
+                "c-0": ["^ I seek knowledge about the heroes of old.", {"->": "$r1"}]
+              },
+              "ev", {"^->": "start.0.g-0.6.$r1"}, "/ev",
+              {
+                "*": [".^.c-0", {"->": "quiz_intro"}],
+                "flg": 20
+              },
+              {
+                "c-0": ["^ I wish to test my knowledge of mythology.", {"->": "$r1"}]
+              },
+              "ev", {"^->": "start.0.g-0.9.$r1"}, "/ev",
+              {
+                "*": [".^.c-0", {"->": "start.0.g-0.explore"}],
+                "flg": 20
+              },
+              {
+                "c-0": ["^ I am merely exploring.", {"->": "$r1"}]
+              },
+              {
+                "explore": [
+                  "^Curiosity is the beginning of wisdom. Explore well, and return when you seek deeper understanding.", "\n",
+                  "#speaker:Athena",
+                  "end",
+                  {"#n": "g-1"}
+                ]
+              },
+              {"#n": "g-0"}
+            ]
+          }
+        ],
+        {"#n": "start"}
+      ],
+      "heroes_intro": [
+        "^Ah, you wish to learn of the great heroes. Their tales are woven into the very fabric of time.", "\n",
+        "#speaker:Athena",
+        "^Which hero intrigues you?", "\n",
+        "ev", {"^->": "heroes_intro.4.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "theseus_story"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Tell me of Theseus, slayer of the Minotaur.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "heroes_intro.7.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "perseus_story"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ I wish to hear of Perseus.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "heroes_intro.10.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_intro"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Actually, I'd like to test my knowledge.", {"->": "$r1"}]
+        },
+        {"#n": "heroes_intro"}
+      ],
+      "theseus_story": [
+        "^Theseus, son of Aegeus, King of Athens. His greatest deed was slaying the Minotaur in the labyrinth of Crete.", "\n",
+        "#speaker:Athena",
+        "^But he did not accomplish this alone. A princess helped him navigate the impossible maze.", "\n",
+        "^Do you know who gave Theseus the thread that guided him out?", "\n",
+        "ev", {"^->": "theseus_story.5.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "theseus_story.correct"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ It was Ariadne, daughter of King Minos.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "theseus_story.8.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "theseus_story.wrong1"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Was it Medea, the sorceress?", {"->": "$r1"}]
+        },
+        "ev", {"^->": "theseus_story.11.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "theseus_story.unknown"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ I do not know.", {"->": "$r1"}]
+        },
+        {
+          "correct": [
+            "^Excellent! Your knowledge serves you well.", "\n",
+            "#speaker:Athena",
+            "ev", {"VAR?": "player_score"}, 1, "+", "/ev", {"VAR=": "player_score", "re": true},
+            "^Ariadne gave Theseus a ball of thread. He unwound it as he ventured into the labyrinth, then followed it back after slaying the beast.", "\n",
+            {"->": "more_questions"},
+            {"#n": "correct"}
+          ]
+        },
+        {
+          "wrong1": [
+            "^A reasonable guess, for Medea did help many heroes. But no—it was Ariadne, daughter of King Minos himself, who gave Theseus the thread.", "\n",
+            "#speaker:Athena",
+            "^She betrayed her own father out of love.", "\n",
+            {"->": "more_questions"},
+            {"#n": "wrong1"}
+          ]
+        },
+        {
+          "unknown": [
+            "^It was Ariadne, the princess of Crete. Her love for Theseus led her to betray her father, King Minos.", "\n",
+            "#speaker:Athena",
+            {"->": "more_questions"},
+            {"#n": "unknown"}
+          ]
+        },
+        {"#n": "theseus_story"}
+      ],
+      "perseus_story": [
+        "^Perseus, son of Zeus and the mortal Danae. He is famed for slaying Medusa, the Gorgon whose gaze turned men to stone.", "\n",
+        "#speaker:Athena",
+        "^I myself gave Perseus my polished shield, that he might view Medusa's reflection rather than look upon her directly.", "\n",
+        "^What items did Perseus need to complete his quest?", "\n",
+        "ev", {"^->": "perseus_story.5.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "perseus_story.correct"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Winged sandals, a cap of invisibility, and a special bag.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "perseus_story.8.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "perseus_story.wrong"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ A magic sword and armor.", {"->": "$r1"}]
+        },
+        {
+          "correct": [
+            "^Precisely! The winged sandals of Hermes, the cap of Hades, and the kibisis—a magical bag to safely contain Medusa's severed head.", "\n",
+            "#speaker:Athena",
+            "ev", {"VAR?": "player_score"}, 1, "+", "/ev", {"VAR=": "player_score", "re": true},
+            {"->": "more_questions"},
+            {"#n": "correct"}
+          ]
+        },
+        {
+          "wrong": [
+            "^Perseus did receive a sword—an adamantine blade from Hermes. But he also needed winged sandals, a cap of invisibility, and a special bag called the kibisis.", "\n",
+            "#speaker:Athena",
+            {"->": "more_questions"},
+            {"#n": "wrong"}
+          ]
+        },
+        {"#n": "perseus_story"}
+      ],
+      "more_questions": [
+        "^Your thirst for knowledge pleases me.", "\n",
+        "#speaker:Athena",
+        "ev", {"^->": "more_questions.3.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "heroes_intro"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Tell me another tale.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "more_questions.6.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_intro"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ I wish to be tested on what I've learned.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "more_questions.9.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "more_questions.leave"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ I must continue my journey.", {"->": "$r1"}]
+        },
+        {
+          "leave": [
+            "^Go with wisdom, mortal. May the knowledge you've gained light your path.", "\n",
+            "#speaker:Athena",
+            "end",
+            {"#n": "leave"}
+          ]
+        },
+        {"#n": "more_questions"}
+      ],
+      "quiz_intro": [
+        "^Very well. Let us see how well you know the tales of gods and heroes.", "\n",
+        "#speaker:Athena",
+        "^Answer correctly, and you shall earn my blessing.", "\n",
+        {"->": "quiz_q1"},
+        {"#n": "quiz_intro"}
+      ],
+      "quiz_q1": [
+        "^First question: Who is the king of the Olympian gods?", "\n",
+        "#speaker:Athena",
+        "ev", {"^->": "quiz_q1.3.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q1.correct"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Zeus, god of thunder.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "quiz_q1.6.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q1.wrong1"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Poseidon, god of the seas.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "quiz_q1.9.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q1.wrong2"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Hades, god of the underworld.", {"->": "$r1"}]
+        },
+        {
+          "correct": [
+            "^Correct. My father Zeus rules from Mount Olympus.", "\n",
+            "#speaker:Athena",
+            "ev", {"VAR?": "player_score"}, 1, "+", "/ev", {"VAR=": "player_score", "re": true},
+            {"->": "quiz_q2"},
+            {"#n": "correct"}
+          ]
+        },
+        {
+          "wrong1": [
+            "^No. Poseidon rules the seas, but Zeus is king of all Olympians.", "\n",
+            "#speaker:Athena",
+            {"->": "quiz_q2"},
+            {"#n": "wrong1"}
+          ]
+        },
+        {
+          "wrong2": [
+            "^Hades rules the realm of the dead, but he is not king of Olympus. That is Zeus.", "\n",
+            "#speaker:Athena",
+            {"->": "quiz_q2"},
+            {"#n": "wrong2"}
+          ]
+        },
+        {"#n": "quiz_q1"}
+      ],
+      "quiz_q2": [
+        "^Second question: What creature did Theseus slay in the labyrinth?", "\n",
+        "#speaker:Athena",
+        "ev", {"^->": "quiz_q2.3.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q2.correct"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ The Minotaur, a creature half-man and half-bull.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "quiz_q2.6.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q2.wrong1"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ The Hydra, a many-headed serpent.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "quiz_q2.9.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q2.wrong2"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ Medusa, the Gorgon.", {"->": "$r1"}]
+        },
+        {
+          "correct": [
+            "^Indeed. The Minotaur, born of Queen Pasiphae, was kept in the labyrinth built by Daedalus.", "\n",
+            "#speaker:Athena",
+            "ev", {"VAR?": "player_score"}, 1, "+", "/ev", {"VAR=": "player_score", "re": true},
+            {"->": "quiz_q3"},
+            {"#n": "correct"}
+          ]
+        },
+        {
+          "wrong1": [
+            "^No. The Hydra was slain by Heracles. Theseus faced the Minotaur.", "\n",
+            "#speaker:Athena",
+            {"->": "quiz_q3"},
+            {"#n": "wrong1"}
+          ]
+        },
+        {
+          "wrong2": [
+            "^Medusa was slain by Perseus, not Theseus. In the labyrinth, Theseus faced the Minotaur.", "\n",
+            "#speaker:Athena",
+            {"->": "quiz_q3"},
+            {"#n": "wrong2"}
+          ]
+        },
+        {"#n": "quiz_q2"}
+      ],
+      "quiz_q3": [
+        "^Final question: From which part of Zeus was I, Athena, born?", "\n",
+        "#speaker:Athena",
+        "ev", {"^->": "quiz_q3.3.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q3.correct"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ From his head, fully formed and armored.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "quiz_q3.6.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q3.wrong1"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ From his heart, representing wisdom.", {"->": "$r1"}]
+        },
+        "ev", {"^->": "quiz_q3.9.$r1"}, "/ev",
+        {
+          "*": [".^.c-0", {"->": "quiz_q3.wrong2"}],
+          "flg": 20
+        },
+        {
+          "c-0": ["^ From the sea foam, like Aphrodite.", {"->": "$r1"}]
+        },
+        {
+          "correct": [
+            "^Correct! I sprang from my father's head, wearing full battle armor and ready for war.", "\n",
+            "#speaker:Athena",
+            "ev", {"VAR?": "player_score"}, 1, "+", "/ev", {"VAR=": "player_score", "re": true},
+            {"->": "quiz_results"},
+            {"#n": "correct"}
+          ]
+        },
+        {
+          "wrong1": [
+            "^A poetic guess, but no. I emerged from Zeus's head, fully grown and armored.", "\n",
+            "#speaker:Athena",
+            {"->": "quiz_results"},
+            {"#n": "wrong1"}
+          ]
+        },
+        {
+          "wrong2": [
+            "^No, that is Aphrodite's origin. I was born from the head of Zeus.", "\n",
+            "#speaker:Athena",
+            {"->": "quiz_results"},
+            {"#n": "wrong2"}
+          ]
+        },
+        {"#n": "quiz_q3"}
+      ],
+      "quiz_results": [
+        "^The trial is complete.", "\n",
+        "#speaker:Athena",
+        "ev", {"VAR?": "player_score"}, 3, ">=", "/ev",
+        {"->": ".^.b", "c": true},
+        {"b": ["^You have great wisdom. You have earned my blessing, mortal.", "\n", "->", ".^.^.g-0"]},
+        "ev", {"VAR?": "player_score"}, 1, ">=", "/ev",
+        {"->": ".^.b", "c": true},
+        {"b": ["^You have some knowledge, but there is more to learn. Return to the ancient texts.", "\n", "->", ".^.^.g-0"]},
+        "^You answered none correctly. Study the tales of old, and return wiser.", "\n",
+        {
+          "g-0": [
+            "ev", {"^->": "quiz_results.g-0.1.$r1"}, "/ev",
+            {
+              "*": [".^.c-0", {"->": "quiz_results.g-0.goodbye"}],
+              "flg": 20
+            },
+            {
+              "c-0": ["^ Thank you, goddess.", {"->": "$r1"}]
+            },
+            {
+              "goodbye": [
+                "^Go forth with the wisdom you have gained. May it serve you well on your journey.", "\n",
+                "#speaker:Athena",
+                "end",
+                {"#n": "goodbye"}
+              ]
+            },
+            {"#n": "g-0"}
+          ]
+        },
+        {"#n": "quiz_results"}
+      ]
+    },
+    "done",
+    {
+      "#f": 3
+    }
+  ],
+  "listDefs": {}
+}

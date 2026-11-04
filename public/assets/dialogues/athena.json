@@ -1,0 +1,115 @@
+{
+  "id": "athena",
+  "defaultSpeaker": "Athena",
+  "nodes": {
+    "start": {
+      "speaker": "Athena",
+      "text": "Greetings, mortal. I am Athena, goddess of wisdom and strategic warfare. What brings you to my temple?",
+      "choices": [
+        { "text": "I seek knowledge about the heroes of old.", "next": "heroes_intro" },
+        { "text": "I wish to test my wisdom.", "next": "quiz_intro" },
+        { "text": "I am merely exploring.", "next": "exploring" }
+      ]
+    },
+    "exploring": {
+      "speaker": "Athena",
+      "text": "Curiosity is the beginning of wisdom. Explore well, and return when you seek deeper understanding."
+    },
+    "heroes_intro": {
+      "speaker": "Athena",
+      "text": "The heroes of Greece accomplished great deeds through courage and cunning. Which hero intrigues you?",
+      "choices": [
+        { "text": "Tell me of Theseus, slayer of the Minotaur.", "next": "theseus" },
+        { "text": "I wish to hear of Perseus.", "next": "perseus" }
+      ]
+    },
+    "theseus": {
+      "speaker": "Athena",
+      "text": "Theseus, son of Aegeus, King of Athens. He slew the Minotaur in the labyrinth of Crete. But he did not do it alone...",
+      "next": "theseus_quiz"
+    },
+    "theseus_quiz": {
+      "speaker": "Athena",
+      "text": "Tell me, who gave Theseus the thread that guided him out of the labyrinth?",
+      "choices": [
+        { "text": "Ariadne, daughter of King Minos.", "next": "theseus_correct", "xp": 25 },
+        { "text": "Medea, the sorceress.", "next": "theseus_wrong", "xp": -15 },
+        { "text": "I do not know.", "next": "theseus_unknown", "xp": -10 }
+      ]
+    },
+    "theseus_correct": {
+      "speaker": "Athena",
+      "text": "Excellent! Your knowledge serves you well. Ariadne gave Theseus a ball of thread to unwind as he ventured into the labyrinth, then follow back after slaying the beast. You have earned my blessing."
+    },
+    "theseus_wrong": {
+      "speaker": "Athena",
+      "text": "Wrong! Medea helped many heroes, but the thread was Ariadne's gift. She was the daughter of King Minos himself, and betrayed her father out of love for Theseus. Your ignorance displeases me."
+    },
+    "theseus_unknown": {
+      "speaker": "Athena",
+      "text": "Ignorance is forgivable only if you seek to remedy it. It was Ariadne, princess of Crete. Her love for Theseus led her to betray her father. Remember this tale."
+    },
+    "perseus": {
+      "speaker": "Athena",
+      "text": "Perseus, son of Zeus and the mortal Danae. He slew Medusa, the Gorgon whose gaze turned men to stone. I gave him my polished shield to view her reflection.",
+      "next": "perseus_quiz"
+    },
+    "perseus_quiz": {
+      "speaker": "Athena",
+      "text": "What items did Perseus need to complete his quest against Medusa?",
+      "choices": [
+        { "text": "Winged sandals, cap of invisibility, and a magical bag.", "next": "perseus_correct", "xp": 25 },
+        { "text": "A magic sword and armor.", "next": "perseus_wrong", "xp": -15 }
+      ]
+    },
+    "perseus_correct": {
+      "speaker": "Athena",
+      "text": "Precisely! The winged sandals of Hermes, the cap of Hades, and the kibisis—a magical bag to safely contain Medusa's severed head. Your wisdom grows!"
+    },
+    "perseus_wrong": {
+      "speaker": "Athena",
+      "text": "Incorrect! Perseus did receive an adamantine blade from Hermes, but he also needed winged sandals, a cap of invisibility, and a special bag called the kibisis. You must study harder."
+    },
+    "quiz_intro": {
+      "speaker": "Athena",
+      "text": "Very well. Let us test your knowledge of the gods and heroes. Answer correctly to earn my blessing—but beware, wrong answers will cost you.",
+      "next": "quiz_q1"
+    },
+    "quiz_q1": {
+      "speaker": "Athena",
+      "text": "First question: Who is the king of the Olympian gods?",
+      "choices": [
+        { "text": "Zeus, god of thunder.", "next": "q1_correct", "xp": 20 },
+        { "text": "Poseidon, god of the seas.", "next": "q1_wrong", "xp": -15 },
+        { "text": "Hades, god of the underworld.", "next": "q1_wrong", "xp": -15 }
+      ]
+    },
+    "q1_correct": {
+      "speaker": "Athena",
+      "text": "Correct. My father Zeus rules from Mount Olympus, wielding thunderbolts forged by the Cyclopes.",
+      "next": "quiz_q2"
+    },
+    "q1_wrong": {
+      "speaker": "Athena",
+      "text": "Wrong! Zeus is king of all Olympians. Poseidon rules the seas, and Hades the underworld—but neither sits upon the throne of Olympus. Your error disappoints me.",
+      "next": "quiz_q2"
+    },
+    "quiz_q2": {
+      "speaker": "Athena",
+      "text": "Second question: From which part of Zeus was I, Athena, born?",
+      "choices": [
+        { "text": "From his head, fully formed and armored.", "next": "q2_correct", "xp": 30 },
+        { "text": "From his heart.", "next": "q2_wrong", "xp": -20 },
+        { "text": "From the sea foam.", "next": "q2_wrong", "xp": -20 }
+      ]
+    },
+    "q2_correct": {
+      "speaker": "Athena",
+      "text": "Indeed! I sprang from my father's head, wearing full battle armor and ready for war. You have proven your wisdom. Seek out my father Zeus—he awaits in the eastern hall."
+    },
+    "q2_wrong": {
+      "speaker": "Athena",
+      "text": "Foolish mortal! I emerged from Zeus's head, fully grown and armored. Aphrodite was born from sea foam. Your ignorance is glaring. Speak with my father Zeus if you dare continue."
+    }
+  }
+}
